@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+
+# Working claim files may contain personal and card data — keep them out of git
+claim.json
+worksheet.md
+answers.md

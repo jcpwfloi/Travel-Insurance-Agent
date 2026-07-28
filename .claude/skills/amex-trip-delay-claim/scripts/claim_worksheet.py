@@ -563,15 +563,23 @@ TEMPLATE = {
         "trip_end_date": "YYYY-MM-DD",
         "transport_fully_charged_to_card": True,
         "payment_notes": "",
+        "confirmation_number": "",
+        "ticket_numbers": "",
     },
     "delay": {
         "date": "YYYY-MM-DD",
         "covered_loss": "equipment_failure",
         "carrier_stated_reason": "",
+        "carrier": "",
+        "flight_number": "",
+        "origin": "",
+        "destination": "",
+        "scheduled_departure": "YYYY-MM-DD HH:MM",
+        "actual_departure": "YYYY-MM-DD HH:MM",
         "scheduled_arrival": "YYYY-MM-DD HH:MM",
         "actual_arrival": "YYYY-MM-DD HH:MM",
         "known_before_departure": False,
-        "itinerary": "",
+        "rebooked_itinerary": "",
     },
     "travelers": [
         {"name": "", "relationship": "card_member", "ticket_on_card": True},
@@ -584,6 +592,8 @@ TEMPLATE = {
     ],
     "offsets": [],
     "notice_date": None,
+    "case_number": "",
+    "remittance": {"method": "statement_credit", "payee_name": "", "payee_address": ""},
 }
 
 
