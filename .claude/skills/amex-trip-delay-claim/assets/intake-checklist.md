@@ -73,16 +73,42 @@ more damaging than a smaller claim:
       expenses
 - [ ] If none of the above: an explicit "the airline provided nothing" is worth recording
 
-## 6. Filing status
+## 6. Filing status and reimbursement
 
 - [ ] Has a claim already been opened with AIG? If so, the case number and the date notice
       was given
 - [ ] If not: the date of the loss, so the 60-day notice and 180-day proof-of-loss
       deadlines can be calculated
+- [ ] How should reimbursement arrive — statement credit, check, or direct deposit?
+- [ ] Payee name and mailing address, if different from the cardholder details above
 
-## Documents to collect
+## 7. Documents — ask for these by name
 
-The policy names these as proof of loss:
+Most of this is already in the user's inbox. Naming the actual email gets it found;
+describing the category doesn't.
+
+- [ ] **Delay/cancellation notification email or SMS** from the airline
+- [ ] **Rebooking confirmation email** showing the new itinerary and arrival time
+- [ ] **Original booking confirmation / e-ticket email** showing passengers, fare, ticket
+      numbers
+- [ ] **Amex statement page** showing the airfare charged to the Eligible Card
+- [ ] **Receipt emails** from hotels, restaurants, pharmacies — one per expense row
+- [ ] **Any voucher/refund/compensation email** from the airline
+- [ ] **Written statement from the airline naming the cause**, if one exists
+
+Ask them to export emails as PDF using print-to-PDF, not screenshots of the message body
+— the header block carries the sender and timestamp, which is what makes an email good
+evidence.
+
+Useful mail searches: the flight number, the PNR, the airline name plus "delay", the
+hotel name, "voucher", "compensation".
+
+If the airline never gave a written reason, or gave an ambiguous one like "late inbound
+aircraft", send a request using the templates in `document-request-emails.md`. The
+180-day proof window has room for the wait.
+
+These four are what the policy names as proof of loss, and everything above maps to one
+of them:
 
 - [ ] Statement from the airline that the trip was delayed
 - [ ] Charge receipt

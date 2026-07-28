@@ -110,15 +110,72 @@ harder.
    hasn't provided rather than quietly omitting the row — a visible gap gets filled, an
    invisible one gets the claim suspended.
 
-## Step 5 — Filing
+## Step 5 — Gather the documents
+
+Most of the proof of loss already exists in the user's inbox, so ask for it by name
+rather than describing it in the abstract — "your rebooking confirmation email" gets
+found, "documentation of the revised itinerary" does not. Work from the gathering
+checklist in `assets/document-request-emails.md`:
+
+- the airline's delay or cancellation notification (email or SMS)
+- the rebooking confirmation email
+- the original booking confirmation / e-ticket email
+- the Amex statement page showing the airfare charge
+- receipt emails from hotels, restaurants, pharmacies
+- any email offering a voucher, refund, credit or compensation — needed precisely
+  *because* it reduces the claim
+
+Have them export emails as PDF via print-to-PDF rather than screenshotting the body: the
+header block carries the sender and timestamp, which is what makes an email evidence.
+
+When the carrier never put a reason in writing — or wrote something ambiguous like "late
+inbound aircraft" — `assets/document-request-emails.md` has request templates to send
+customer relations. Sending one is usually worth the wait, since a carrier statement
+naming the cause is what converts a contestable claim into a clean one, and the 180-day
+proof window has room for it.
+
+## Step 6 — Fill the portal form
+
+Generate the answer sheet, then walk the user through the form:
+
+```bash
+python3 scripts/answer_sheet.py claim.json --out answers.md
+```
+
+It produces labelled one-per-line answers for every field these forms ask for, a drafted
+free-text incident description, and a named file list for the uploads. `[NEEDED]` markers
+show what's still missing before they sit down at the form.
+
+Two things to hold to when helping with the form itself:
+
+**Don't recite a field list from memory.** The portal's screens change and this skill has
+no verified capture of them, so inventing a screen-by-screen walkthrough produces
+confident wrong instructions. Ask the user what sections or field labels are actually in
+front of them — a screenshot or a paste is enough — then map the prepared answers onto
+those fields. If a field appears that the answer sheet doesn't cover, ask for the fact.
+
+**The user submits, not you.** Prepare everything; don't drive the portal with browser
+automation. It's an authenticated account, and the submission carries their personal
+certification that the facts are true. Given the forfeiture clause, that attestation has
+to come from the person who actually knows what happened. Nothing is lost by this — the
+slow part of a claim is getting the carrier's statement, not typing.
+
+`references/portal-submission.md` has the full field inventory, upload conventions, and
+file-naming scheme.
+
+## Step 7 — Filing and follow-through
 
 - **Notify within 60 days** of the Covered Loss: call **1-844-933-0648**, or file at
   **aig.claimnotify.com/americanexpress**.
-- AIG then sends claim forms and a case number; the online portal is also where
-  additional documentation gets uploaded and status gets checked.
+- AIG then issues a case number and sends claim forms; the same portal takes additional
+  uploads and status checks. So notice and complete documentation are separable — if
+  documents are still outstanding near day 50, **give notice anyway** and upload the rest
+  against the case number.
 - **Written proof of loss within 180 days** of the loss. Late proof isn't automatically
   fatal if it genuinely wasn't possible to file in time and the user files as soon as
   they can — but that's an exception to rely on only when it's true, never a plan.
+- Processing runs weeks, not days. Say so, or the user re-files and burns their second
+  claim slot for the 12-month period.
 
 Tell the user the calendar dates for both windows, not the day counts. "You have until
 March 4" gets acted on; "you have 60 days" gets deferred.
@@ -171,6 +228,12 @@ misrepresentation costs the benefit entirely, and the policy says so explicitly.
   coverage question.
 - `references/claim-strategy.md` — cause-mapping table, documentation tactics, common
   denial reasons and how to pre-empt them.
+- `references/portal-submission.md` — what the AIG portal asks for, upload conventions,
+  file naming. Read before helping with the form.
 - `scripts/claim_worksheet.py` — deadlines, eligibility gates, expense and cap math.
+- `scripts/answer_sheet.py` — copy-paste answers, drafted incident description, and the
+  upload manifest for the portal.
 - `assets/intake-checklist.md` — the question set to send the user.
+- `assets/document-request-emails.md` — templates for requesting a delay statement from
+  the carrier, plus the inbox-gathering checklist.
 - `assets/claim-letter-template.md` — narrative scaffold for `claim-summary.md`.
